@@ -46,6 +46,14 @@ def kong_crate_repositories(cargo_home_isolated = True):
         versions = ["1.82.0"],
     )
 
+    rust_repository_set(
+        name = "rust_linux_s390x",
+        edition = "2021",
+        exec_triple = "s390x-unknown-linux-gnu",
+        extra_target_triples = ["s390x-unknown-linux-gnu"],
+        versions = ["1.82.0"],
+    )
+
     crate_universe_dependencies()
 
     crates_repository(

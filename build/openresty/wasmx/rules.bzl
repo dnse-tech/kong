@@ -63,6 +63,8 @@ def wasm_runtime(**kwargs):
             for arch in wasm_runtimes[runtime][os]:
                 select_conds["@wasmx_config_settings//:use_%s_%s_%s" % (runtime, os, arch)] = \
                     "@%s-%s-%s//:all_srcs" % (runtime, os, arch)
+    # platforms without any wasm runtime (e.g. s390x, wasmx disabled) need a resolvable default
+    select_conds["//conditions:default"] = "//:no_wasm_srcs"
 
     _wasm_runtime_link(
         prefix = kwargs["name"],

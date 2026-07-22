@@ -52,6 +52,9 @@ http_archive(
     name = "rules_rust",
     integrity = "sha256-JLN47ZcAbx9wEr5Jiib4HduZATGLiDgK7oUi/fvotzU=",
     urls = ["https://github.com/bazelbuild/rules_rust/releases/download/0.42.1/rules_rust-v0.42.1.tar.gz"],
+    # allow s390x as a supported host cpu architecture for crate_universe
+    patches = ["//build/patches:rules_rust-0.42.1-s390x-host-triple.patch"],
+    patch_args = ["-p1"],
 )
 
 load("//build:kong_bindings.bzl", "load_bindings")

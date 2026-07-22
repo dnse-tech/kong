@@ -182,6 +182,18 @@ def _github_release_impl(ctx):
     os_name = ctx.os.name
     os_arch = ctx.os.arch
 
+    # s390x has no prebuilt gh CLI; fetch the public release asset directly.
+    if os_arch == "s390x":
+        pattern = ctx.attr.pattern
+        if not pattern or "*" in pattern or "/" in pattern:
+            fail("s390x github_release requires a literal file pattern, got: %s" % pattern)
+        ctx.download(
+            url = "https://github.com/%s/releases/download/%s/%s" % (ctx.attr.repo, ctx.attr.tag, pattern),
+            output = pattern,
+        )
+        ctx.extract(pattern, stripPrefix = ctx.attr.strip_prefix)
+        return
+
     if os_arch == "aarch64":
         os_arch = "arm64"
     elif os_arch == "x86_64":

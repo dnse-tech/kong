@@ -1,0 +1,25 @@
+--- a/bundle/lua-cjson-2.1.0.13/lua_cjson.c
++++ b/bundle/lua-cjson-2.1.0.13/lua_cjson.c
+@@ -1489,15 +1489,18 @@
+     if (!err)
+         return 1;
+ 
+-    if (err == LUA_ERRRUN) {
++    /* Some LuaJIT ports (e.g. big-endian s390x) can surface a runtime error
++     * from the C-API lua_pcall as LUA_ERRMEM even though a proper error
++     * message is already on the stack. Treat any pcall error as a recoverable
++     * conversion error and return nil + message, honoring cjson.safe's
++     * non-throwing contract instead of raising. */
++    if (err) {
+         lua_pushnil(l);
+         lua_insert(l, -2);
+         return 2;
+     }
+ 
+-    /* Since we are not using a custom error handler, the only remaining
+-     * errors are memory related */
+-    return luaL_error(l, "Memory allocation error in CJSON protected call");
++    return 1;
+ }
+ 
+ /* Return cjson module table */

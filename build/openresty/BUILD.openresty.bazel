@@ -376,3 +376,6 @@ genrule(
     """ % KONG_VAR["NPROC"],
     visibility = ["//visibility:public"],
 )
+
+# empty default for wasm_runtime select on platforms without a wasm runtime (e.g. s390x)
+filegroup(name = "no_wasm_srcs", srcs = [])
